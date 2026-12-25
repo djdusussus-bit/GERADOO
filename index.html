@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOBLECHEATS • Painel de Keys</title>
+<style>
+:root{--gold:#e7bd55;--gold2:#a8791e;--bg:#08090d;--panel:#11131b;--muted:#9298a8;--line:#292d39;--white:#f5f6fa}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#29200d 0,#0b0c12 38%,#07080b 78%);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh;padding:22px}
+.wrap{max-width:850px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#f5d77d,#8d5e12);display:grid;place-items:center;color:#17120a;font-weight:1000;font-size:21px;box-shadow:0 0 28px #d5a43b33}
+h1{font-size:20px;letter-spacing:1.5px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+.menu{position:relative}.dots{background:#171923;border:1px solid var(--line);color:white;border-radius:12px;padding:10px 14px;font-size:22px;cursor:pointer}
+.dropdown{display:none;position:absolute;right:0;top:48px;background:#171923;border:1px solid var(--line);border-radius:12px;padding:8px;min-width:180px;z-index:3}.dropdown button{width:100%;text-align:left;background:transparent;color:white;border:0;padding:11px;border-radius:8px;cursor:pointer}.dropdown button:hover{background:#252938}
+.card{background:linear-gradient(160deg,#151823,#0e1017);border:1px solid #303443;border-radius:20px;padding:22px;box-shadow:0 18px 55px #0007}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}.stat{background:#0c0e14;border:1px solid var(--line);border-radius:14px;padding:14px}.stat b{display:block;color:var(--gold);font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+label{display:block;color:#c9cbd4;font-size:12px;margin:18px 0 8px}select,input{width:100%;background:#090b11;color:white;border:1px solid #343949;border-radius:12px;padding:14px;font-size:15px;outline:none}select:focus,input:focus{border-color:var(--gold)}
+.generate{width:100%;margin-top:16px;border:0;border-radius:13px;padding:16px;background:linear-gradient(110deg,#f1d47a,#b78325);color:#1b1509;font-weight:900;font-size:15px;letter-spacing:1px;cursor:pointer;box-shadow:0 8px 25px #c18c2b2b}.generate:active{transform:scale(.99)}
+.output{display:none;margin-top:18px;padding:16px;border:1px solid #70551e;background:#17140d;border-radius:14px}.keyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.key{font-family:monospace;font-size:15px;letter-spacing:.5px;overflow-wrap:anywhere;color:#f6d77e;flex:1}.copy{background:#25200f;color:#f5d77d;border:1px solid #6b511d;padding:10px 13px;border-radius:9px;cursor:pointer}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:16px}.history{margin-top:20px}.history h2{font-size:14px;margin:0 0 10px}.history-list{max-height:190px;overflow:auto}.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #252936;font-size:12px}.item code{color:#e9c66d;overflow-wrap:anywhere}
+.login{position:fixed;inset:0;background:#06070bed;display:grid;place-items:center;padding:20px;z-index:10}.loginbox{width:min(390px,100%);background:#121520;border:1px solid #4b3b1d;border-radius:20px;padding:25px}.loginbox h2{margin:0 0 6px}.loginbox p{color:var(--muted);font-size:12px;margin:0 0 18px}.error{color:#ff7777;font-size:12px;min-height:18px;margin-top:8px}
+@media(max-width:600px){body{padding:14px}.card{padding:16px}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+ <div class="loginbox">
+  <div class="brand"><div class="logo">N</div><div><h1>NOBLECHEATS</h1><div class="sub">ACESSO AO PAINEL</div></div></div>
+  <label for="password">Senha de suporte</label>
+  <input id="password" type="password" placeholder="Digite a senha">
+  <button class="generate" onclick="enter()">ENTRAR</button>
+  <div class="error" id="error"></div>
+ </div>
+</div>
+<div class="wrap">
+ <header class="top">
+  <div class="brand"><div class="logo">N</div><div><h1>NOBLECHEATS</h1><div class="sub">KEY GENERATOR • PAINEL VIP</div></div></div>
+  <div class="menu"><button class="dots" onclick="toggleMenu()">⋮</button><div class="dropdown" id="dropdown">
+   <button onclick="showStats()">📊 Estatísticas</button><button onclick="showHistory()">🕘 Histórico</button><button onclick="logout()">🔒 Sair</button>
+  </div></div>
+ </header>
+ <section class="stats" id="stats">
+  <div class="stat"><b id="total">400</b><span>KEYS DISPONÍVEIS</span></div>
+  <div class="stat"><b id="used">0</b><span>KEYS GERADAS</span></div>
+  <div class="stat"><b id="remaining">400</b><span>RESTANTES</span></div>
+  <div class="stat"><b id="today">0</b><span>GERADAS HOJE</span></div>
+ </section>
+ <main class="card">
+  <div class="sub">GERAÇÃO DE ACESSO</div>
+  <label for="validity">ESCOLHA A DURAÇÃO DA KEY</label>
+  <select id="validity">
+   <option value="1">1 DIA</option><option value="10">10 DIAS</option><option value="30">30 DIAS</option><option value="perm">PERMANENTE</option>
+  </select>
+  <button class="generate" onclick="generateKey()">⚡ GERAR A KEY</button>
+  <div class="output" id="output"><div class="sub">SUA KEY FOI GERADA</div><div class="keyline"><div class="key" id="generated"></div><button class="copy" onclick="copyKey()">COPIAR</button></div></div>
+  <div class="history" id="history"><h2>ÚLTIMAS KEYS GERADAS</h2><div class="history-list" id="historyList"><div class="sub">Nenhuma key gerada ainda.</div></div></div>
+  <p class="note">As 400 keys ficam pré-cadastradas neste arquivo e cada uma só pode ser gerada uma vez neste navegador. Este painel é uma demonstração local: para impedir reutilização em outros dispositivos e validar expiração de verdade, conecte a geração a um servidor/backend.</p>
+ </main>
+</div>
+<script>
+const inventory = {
+  "1": [
+    "NOBLE-1D-542D-ED1B-34FB", "NOBLE-1D-2917-CDCC-630D", "NOBLE-1D-26E5-ECAA-7144", "NOBLE-1D-3D5E-4E8F-4451", "NOBLE-1D-B1C5-05F5-F611",
+    "NOBLE-1D-923A-3CC8-0261", "NOBLE-1D-B324-C29E-3EC2", "NOBLE-1D-FE50-6679-53E2", "NOBLE-1D-F59A-C0D2-AD2A", "NOBLE-1D-52E2-90E8-2EDF",
+    "NOBLE-1D-DE22-5EE3-E670", "NOBLE-1D-E806-7319-83A3", "NOBLE-1D-A6E2-5439-579C", "NOBLE-1D-2AF8-668F-974F", "NOBLE-1D-6763-A6E4-1B78",
+    "NOBLE-1D-7279-4EBF-FC67", "NOBLE-1D-C98E-0570-CF02", "NOBLE-1D-A415-65EC-58D6", "NOBLE-1D-FA40-8D05-DF42", "NOBLE-1D-03E9-E7F4-9E08",
+    "NOBLE-1D-0935-EF92-CE44", "NOBLE-1D-1FCF-58C5-9E6C", "NOBLE-1D-2A75-F9E0-F230", "NOBLE-1D-6F0C-1026-70FA", "NOBLE-1D-3648-E5F7-03B1",
+    "NOBLE-1D-6210-4A57-CB7B", "NOBLE-1D-208C-0387-D5EB", "NOBLE-1D-C368-0BFA-BB56", "NOBLE-1D-C96C-9AC4-DEEF", "NOBLE-1D-0ABF-070E-54EF",
+    "NOBLE-1D-9E3E-8AA8-C918", "NOBLE-1D-B611-0AE8-C783", "NOBLE-1D-2624-BFB6-29A7", "NOBLE-1D-5B3A-A5DD-6755", "NOBLE-1D-E76E-0FE8-57FC",
+    "NOBLE-1D-8524-7FD2-7A38", "NOBLE-1D-D8F6-F788-3656", "NOBLE-1D-71F5-A91B-0F4D", "NOBLE-1D-032A-DC93-690C", "NOBLE-1D-43A9-5583-204D",
+    "NOBLE-1D-B95A-2003-2BE9", "NOBLE-1D-82C5-1ABA-DB79", "NOBLE-1D-72DD-627F-D160", "NOBLE-1D-964A-36D3-93BF", "NOBLE-1D-7E92-ED1B-10AA",
+    "NOBLE-1D-A3F0-2476-4C85", "NOBLE-1D-62B7-B3A7-A508", "NOBLE-1D-5CFF-7FC8-1A05", "NOBLE-1D-EF65-D93E-6FC6", "NOBLE-1D-011A-528C-F2EC",
+    "NOBLE-1D-0E32-DB6C-90B7", "NOBLE-1D-22ED-4046-34DC", "NOBLE-1D-CB18-F1DD-4C86", "NOBLE-1D-C788-3115-ACBA", "NOBLE-1D-78A2-5B0B-6133",
+    "NOBLE-1D-801A-DD26-333B", "NOBLE-1D-B52D-FFF5-743A", "NOBLE-1D-0BCA-CFBE-3EC3", "NOBLE-1D-34EE-4105-E13C", "NOBLE-1D-411C-3469-E91F",
+    "NOBLE-1D-3DC6-A257-B921", "NOBLE-1D-03DD-678D-D204", "NOBLE-1D-F70E-5909-F899", "NOBLE-1D-0474-858A-4832", "NOBLE-1D-889E-4419-00AB",
+    "NOBLE-1D-3E55-6FD3-CA6A", "NOBLE-1D-2535-B166-4595", "NOBLE-1D-379F-6E16-ADD1", "NOBLE-1D-B25C-C53C-536E", "NOBLE-1D-2349-0B3A-749E",
+    "NOBLE-1D-2F4A-3335-8C8B", "NOBLE-1D-6087-5E89-0CC0", "NOBLE-1D-F1D2-E37D-DEC6", "NOBLE-1D-5F42-D40D-68B2", "NOBLE-1D-3840-5261-7413",
+    "NOBLE-1D-4348-33E7-5A50", "NOBLE-1D-3AAE-56CA-6619", "NOBLE-1D-22C5-67C2-1128", "NOBLE-1D-7A40-F45E-86CD", "NOBLE-1D-2415-6587-9546",
+    "NOBLE-1D-EBE2-E339-51B0", "NOBLE-1D-EBA7-BEDB-9019", "NOBLE-1D-2217-B8D1-ECD0", "NOBLE-1D-73FB-1531-764F", "NOBLE-1D-24AE-C829-BEA6",
+    "NOBLE-1D-2665-051C-7CD9", "NOBLE-1D-A19A-0AF4-E7BD", "NOBLE-1D-1042-DF84-29C3", "NOBLE-1D-5F82-81EE-200D", "NOBLE-1D-F39F-341A-A048",
+    "NOBLE-1D-16DA-0110-659B", "NOBLE-1D-BC5D-EEC8-2AD2", "NOBLE-1D-5EF6-54E8-CE97", "NOBLE-1D-DF51-F9D8-F1D5", "NOBLE-1D-1388-7B0D-FC25",
+    "NOBLE-1D-F625-2FD6-DB30", "NOBLE-1D-A5A2-D60C-5A22", "NOBLE-1D-F74A-E4B8-0D7E", "NOBLE-1D-990B-E06B-01D0", "NOBLE-1D-8024-B4A4-DDD4"
+  ],
+  "10": [
+    "NOBLE-10D-EAB7-0BDA-974A", "NOBLE-10D-4225-B161-BA74", "NOBLE-10D-B068-84B4-F118", "NOBLE-10D-29F9-6DB3-DB34", "NOBLE-10D-3661-24D0-9F6D",
+    "NOBLE-10D-52A6-02F0-C8B7", "NOBLE-10D-348A-0960-7368", "NOBLE-10D-80D8-E4A0-CE57", "NOBLE-10D-3239-81B4-1361", "NOBLE-10D-71A2-E0A3-CC1D",
+    "NOBLE-10D-5DDE-2E53-6B5F", "NOBLE-10D-6DC5-E8DD-BA1F", "NOBLE-10D-6853-4BAA-8DA4", "NOBLE-10D-CD4E-ADD9-92E0", "NOBLE-10D-AC85-0425-26EB",
+    "NOBLE-10D-BDE4-8491-EC42", "NOBLE-10D-AAB3-0A4D-9DE3", "NOBLE-10D-334C-EE9D-B6AF", "NOBLE-10D-20D5-0A36-A400", "NOBLE-10D-3EA6-8D9A-BF8F",
+    "NOBLE-10D-A483-4705-8F54", "NOBLE-10D-C9F0-3031-FC40", "NOBLE-10D-5984-4FD7-04DA", "NOBLE-10D-0684-3B62-B72F", "NOBLE-10D-1BF0-E4ED-6163",
+    "NOBLE-10D-B72D-F2C7-EF51", "NOBLE-10D-D66B-AF43-5F9E", "NOBLE-10D-22E2-E5DC-A19B", "NOBLE-10D-29DD-69B9-BB9C", "NOBLE-10D-037C-7B6A-9BFF",
+    "NOBLE-10D-537D-B14A-52F0", "NOBLE-10D-E062-1264-11FD", "NOBLE-10D-71AC-8E67-07F3", "NOBLE-10D-05FD-2C39-078D", "NOBLE-10D-C66C-DB73-332C",
+    "NOBLE-10D-36B5-6639-EA49", "NOBLE-10D-FC70-0529-9ED5", "NOBLE-10D-6D07-D8BD-F244", "NOBLE-10D-5533-D531-214B", "NOBLE-10D-0F73-CEAD-DAB3",
+    "NOBLE-10D-FD65-2394-D71B", "NOBLE-10D-2C02-4683-3090", "NOBLE-10D-461E-2EB7-7608", "NOBLE-10D-E509-6C8C-D318", "NOBLE-10D-4CD6-5B47-A2F4",
+    "NOBLE-10D-FF2A-E96B-0245", "NOBLE-10D-33CB-712C-6F02", "NOBLE-10D-28E4-4DBA-E421", "NOBLE-10D-F3CC-3742-3732", "NOBLE-10D-434D-0DAA-C72F",
+    "NOBLE-10D-B815-C43C-2674", "NOBLE-10D-0A88-B554-E556", "NOBLE-10D-D2AE-4C3F-EA1F", "NOBLE-10D-96A6-F6F5-D545", "NOBLE-10D-52EC-3AE4-68E1",
+    "NOBLE-10D-49C5-E3D1-A319", "NOBLE-10D-BDEA-8095-2A26", "NOBLE-10D-3C72-7F4B-D9E6", "NOBLE-10D-0D45-4BCB-81C6", "NOBLE-10D-25B9-CA3D-6C1B",
+    "NOBLE-10D-D412-E9A6-39D0", "NOBLE-10D-13B2-FEC3-2784", "NOBLE-10D-169E-2925-7383", "NOBLE-10D-2F55-A288-5F4C", "NOBLE-10D-DFE3-1921-9FDB",
+    "NOBLE-10D-B2E1-986E-CF71", "NOBLE-10D-B3EE-9F85-89E0", "NOBLE-10D-69C0-05E1-BE49", "NOBLE-10D-C9F1-6A01-9C09", "NOBLE-10D-AD99-C8B6-512D",
+    "NOBLE-10D-81F2-2BB7-9F80", "NOBLE-10D-F100-AF98-C6AC", "NOBLE-10D-4A0C-3EAA-B97C", "NOBLE-10D-4727-D9EC-C952", "NOBLE-10D-2DFB-F2DE-2666",
+    "NOBLE-10D-CDF7-92C2-6942", "NOBLE-10D-EF95-E397-1302", "NOBLE-10D-C56C-4FB2-BE9E", "NOBLE-10D-B247-8E2F-282E", "NOBLE-10D-6AED-922C-C1DD",
+    "NOBLE-10D-1117-54AD-A22D", "NOBLE-10D-2442-2D03-025E", "NOBLE-10D-1A33-B97C-C856", "NOBLE-10D-8DAB-B051-EB00", "NOBLE-10D-D5A3-93FA-3577",
+    "NOBLE-10D-FB33-A16B-C4AC", "NOBLE-10D-75CD-2241-CC21", "NOBLE-10D-40A4-C459-65B1", "NOBLE-10D-3A5B-6CEF-2289", "NOBLE-10D-012E-B4E1-6153",
+    "NOBLE-10D-74BD-68C1-AE1F", "NOBLE-10D-50C3-9058-D3EA", "NOBLE-10D-9B16-1B54-40C0", "NOBLE-10D-418E-5A04-FA48", "NOBLE-10D-61EC-2BE8-36BE",
+    "NOBLE-10D-2D93-5864-E135", "NOBLE-10D-DAB8-6B8F-5B63", "NOBLE-10D-910C-53E6-D1A8", "NOBLE-10D-6B67-F1C7-E4DE", "NOBLE-10D-49D9-745B-AC54"
+  ],
+  "30": [
+    "NOBLE-30D-D189-D986-753F", "NOBLE-30D-B950-6919-BAE7", "NOBLE-30D-C0C2-2F8F-BE59", "NOBLE-30D-4CE3-7FEF-EE9D", "NOBLE-30D-863C-ABEC-C0DF",
+    "NOBLE-30D-C3E4-9E38-0BEC", "NOBLE-30D-109F-800C-6A93", "NOBLE-30D-79C5-59A7-03D1", "NOBLE-30D-45E9-7584-309B", "NOBLE-30D-683B-23E1-4E8B",
+    "NOBLE-30D-5663-24CD-E4EF", "NOBLE-30D-7966-FCA2-F83B", "NOBLE-30D-18BF-A249-1251", "NOBLE-30D-1C17-0E41-BD68", "NOBLE-30D-5FBD-320A-9793",
+    "NOBLE-30D-0E8A-981E-5D63", "NOBLE-30D-EBFB-0CD8-9257", "NOBLE-30D-B9F1-DDCC-D3E4", "NOBLE-30D-3C0C-D0D9-5008", "NOBLE-30D-2184-395A-8B4C",
+    "NOBLE-30D-4A8C-C60D-83AC", "NOBLE-30D-DB99-977C-24BE", "NOBLE-30D-07FE-3B44-E1F3", "NOBLE-30D-A3D7-568C-BCC8", "NOBLE-30D-184F-16D0-A0D2",
+    "NOBLE-30D-5B41-6B01-794D", "NOBLE-30D-D293-6C22-4C74", "NOBLE-30D-75AF-4000-79F2", "NOBLE-30D-60B0-721C-1C2E", "NOBLE-30D-4F14-2F3F-F05C",
+    "NOBLE-30D-9112-4719-8097", "NOBLE-30D-3343-E50F-3177", "NOBLE-30D-D284-A446-AB25", "NOBLE-30D-36B8-5992-27D8", "NOBLE-30D-6963-367B-104A",
+    "NOBLE-30D-FDD6-AC0F-6925", "NOBLE-30D-65AB-318F-85DD", "NOBLE-30D-D9BC-C32B-90AD", "NOBLE-30D-2D8A-01F9-A9A1", "NOBLE-30D-3585-0726-9CEB",
+    "NOBLE-30D-F086-856F-895F", "NOBLE-30D-BE53-7CAD-C709", "NOBLE-30D-2907-6415-5900", "NOBLE-30D-3001-1EE0-F43A", "NOBLE-30D-E136-18C5-FC3F",
+    "NOBLE-30D-50AD-0AE8-4DC5", "NOBLE-30D-1D00-7F4D-661D", "NOBLE-30D-AB13-4BAF-952E", "NOBLE-30D-93B8-0A61-8A5D", "NOBLE-30D-DE34-88D1-83BA",
+    "NOBLE-30D-7098-F233-B5EE", "NOBLE-30D-77D7-23E2-130D", "NOBLE-30D-A3E9-7287-741A", "NOBLE-30D-F093-B9CB-664F", "NOBLE-30D-D2F5-5FE8-0C18",
+    "NOBLE-30D-D992-5627-4E18", "NOBLE-30D-B085-3A27-5606", "NOBLE-30D-9768-6AF5-4664", "NOBLE-30D-E49E-D2FA-6637", "NOBLE-30D-D7CF-94F5-E4B2",
+    "NOBLE-30D-1D19-705D-50D5", "NOBLE-30D-41AB-0181-568D", "NOBLE-30D-175B-69BC-F643", "NOBLE-30D-CFC5-984F-B8DE", "NOBLE-30D-F3A3-A9B3-2048",
+    "NOBLE-30D-9579-AEB7-A870", "NOBLE-30D-5458-6ABD-269B", "NOBLE-30D-CC7E-7081-07B0", "NOBLE-30D-A440-3019-1812", "NOBLE-30D-4882-CFED-F290",
+    "NOBLE-30D-CEDE-5B19-C821", "NOBLE-30D-37C2-7940-A6AC", "NOBLE-30D-986F-46D8-5E3B", "NOBLE-30D-4D51-12CD-CF82", "NOBLE-30D-0376-8C59-75AE",
+    "NOBLE-30D-2ADA-0A6F-E2FA", "NOBLE-30D-7A1E-A9F8-E11D", "NOBLE-30D-601F-C181-2F29", "NOBLE-30D-F3DF-AF30-5057", "NOBLE-30D-1E81-AB36-A5C8",
+    "NOBLE-30D-0E9E-D592-02FC", "NOBLE-30D-F6CA-1BED-07F8", "NOBLE-30D-A260-D6C1-7725", "NOBLE-30D-150D-D16E-ED14", "NOBLE-30D-B65E-0217-C349",
+    "NOBLE-30D-80B3-57D6-0397", "NOBLE-30D-513E-F3FE-7239", "NOBLE-30D-E507-4C30-80AA", "NOBLE-30D-7B1D-B678-CF81", "NOBLE-30D-EA55-614B-9447",
+    "NOBLE-30D-75D9-4DC9-F71E", "NOBLE-30D-4E2C-D79A-18E5", "NOBLE-30D-1EC9-D73E-DCC4", "NOBLE-30D-53B9-4442-CEF6", "NOBLE-30D-52EE-47C7-6578",
+    "NOBLE-30D-79E5-82D7-E1BB", "NOBLE-30D-2626-AB58-3436", "NOBLE-30D-1928-C147-7F17", "NOBLE-30D-46E3-C3B3-7DAE", "NOBLE-30D-B845-BDF0-FB37"
+  ],
+  "perm": [
+    "NOBLE-PERM-D0A6-85A2-4A50", "NOBLE-PERM-5257-78B3-260A", "NOBLE-PERM-0BF3-DDD9-8AB1", "NOBLE-PERM-86F8-1C94-2C19", "NOBLE-PERM-5454-1590-669A",
+    "NOBLE-PERM-1CCC-4410-41FD", "NOBLE-PERM-9F34-F68E-048B", "NOBLE-PERM-CBEF-A008-C73A", "NOBLE-PERM-413B-6E5A-54AA", "NOBLE-PERM-8394-DEA1-E091",
+    "NOBLE-PERM-F3DB-C3DD-CEDE", "NOBLE-PERM-49FA-C086-741F", "NOBLE-PERM-7D38-48CE-9148", "NOBLE-PERM-105F-5FF4-C928", "NOBLE-PERM-6BC5-4A75-BC39",
+    "NOBLE-PERM-6451-80F9-A8FA", "NOBLE-PERM-D302-1E47-4A9C", "NOBLE-PERM-CD4B-34E1-8F1D", "NOBLE-PERM-771A-8DB1-8115", "NOBLE-PERM-D145-4E41-B2B1",
+    "NOBLE-PERM-123E-6A0B-D5DD", "NOBLE-PERM-2F0C-FDFB-73F3", "NOBLE-PERM-FF31-AEC2-69DD", "NOBLE-PERM-B186-4956-AD83", "NOBLE-PERM-0F59-4E71-C351",
+    "NOBLE-PERM-DEB3-3110-B80E", "NOBLE-PERM-6E2E-2002-4D63", "NOBLE-PERM-22BF-2860-822E", "NOBLE-PERM-1BF4-B298-923D", "NOBLE-PERM-939C-66B0-4CA9",
+    "NOBLE-PERM-4037-3C59-3301", "NOBLE-PERM-A0C8-20EB-C5DD", "NOBLE-PERM-9926-D508-21D2", "NOBLE-PERM-9001-E2E2-F2F7", "NOBLE-PERM-5415-FA1B-4ADF",
+    "NOBLE-PERM-3030-9DAD-7E09", "NOBLE-PERM-5615-25B8-031E", "NOBLE-PERM-4345-E753-DDAF", "NOBLE-PERM-A4C6-CE09-0C3E", "NOBLE-PERM-00FD-A2D2-5A1C",
+    "NOBLE-PERM-D51F-33F7-A31B", "NOBLE-PERM-96CA-EF8F-AF20", "NOBLE-PERM-0245-885D-4E69", "NOBLE-PERM-E2F5-8A89-DB9D", "NOBLE-PERM-9D71-97BD-37CF",
+    "NOBLE-PERM-59A0-1FFA-2B9F", "NOBLE-PERM-0FBA-61EA-7762", "NOBLE-PERM-60A6-8D54-F501", "NOBLE-PERM-7713-D413-5587", "NOBLE-PERM-0F0F-FE6F-D8FB",
+    "NOBLE-PERM-48E5-7B36-E1E5", "NOBLE-PERM-8E73-E9DA-A021", "NOBLE-PERM-1D5F-8415-2704", "NOBLE-PERM-A972-1D6F-2662", "NOBLE-PERM-D189-6EE0-E06B",
+    "NOBLE-PERM-A9F0-0BB3-2CA0", "NOBLE-PERM-03DD-CCF6-D91C", "NOBLE-PERM-57F6-42F1-EEC7", "NOBLE-PERM-C916-86E1-6695", "NOBLE-PERM-2319-5C43-2C4A",
+    "NOBLE-PERM-3030-CE64-50C1", "NOBLE-PERM-D438-D95E-2555", "NOBLE-PERM-DA07-9B79-0F91", "NOBLE-PERM-3717-AAAA-589D", "NOBLE-PERM-8C37-19C8-31BA",
+    "NOBLE-PERM-C3B0-BA80-147C", "NOBLE-PERM-7BB3-859D-EFA1", "NOBLE-PERM-2C20-CA0C-6A0D", "NOBLE-PERM-272B-336F-6245", "NOBLE-PERM-DDE0-B59C-8B57",
+    "NOBLE-PERM-E1FC-E9E9-D4EB", "NOBLE-PERM-BC08-B36B-2B03", "NOBLE-PERM-50DB-1675-4686", "NOBLE-PERM-7AD8-2A45-B609", "NOBLE-PERM-FDC1-518C-AEF6",
+    "NOBLE-PERM-57AD-6025-4342", "NOBLE-PERM-44A4-94E1-43BE", "NOBLE-PERM-6D85-3092-CED5", "NOBLE-PERM-DB53-0543-A429", "NOBLE-PERM-2BEF-84CF-0FDC",
+    "NOBLE-PERM-9FEC-6F17-CD9B", "NOBLE-PERM-ECAF-94BE-439F", "NOBLE-PERM-2C14-5AC5-D5C5", "NOBLE-PERM-EA01-AFE9-F48F", "NOBLE-PERM-AC1F-751D-6D10",
+    "NOBLE-PERM-CABF-6698-12F2", "NOBLE-PERM-6C86-6C2F-4CA2", "NOBLE-PERM-9F2F-5DF5-74C7", "NOBLE-PERM-AABE-6A54-D20E", "NOBLE-PERM-26BF-53D2-7C25",
+    "NOBLE-PERM-605E-35FB-432D", "NOBLE-PERM-C644-E76A-9A1A", "NOBLE-PERM-8B26-986C-F981", "NOBLE-PERM-96D5-24F5-F0D3", "NOBLE-PERM-73CA-31D2-2779",
+    "NOBLE-PERM-9523-16FF-D505", "NOBLE-PERM-75DA-5857-AB37", "NOBLE-PERM-F0F1-A60D-6315", "NOBLE-PERM-B2E1-2AC3-2B24", "NOBLE-PERM-EA03-A5A2-F63D"
+  ]
+};
+const ADMIN_PASSWORD = "SUPORTE-NOBLECHEATS";
+const usedKeys = [];
+const historyItems = [];
+function enter(){if(document.getElementById('password').value===ADMIN_PASSWORD){document.getElementById('login').style.display='none'}else{document.getElementById('error').textContent='Senha incorreta.'}}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+function allKeys(){return Object.values(inventory).flat()}
+function updateStats(){
+ const used=usedKeys.length, total=allKeys().length;
+ document.getElementById('total').textContent=total;
+ document.getElementById('used').textContent=used;
+ document.getElementById('remaining').textContent=total-used;
+ const today=new Date().toDateString();
+ document.getElementById('today').textContent=historyItems.filter(x=>new Date(x.date).toDateString()===today).length;
+}
+function generateKey(){
+ const type=document.getElementById('validity').value;
+ const key=inventory[type].find(k=>!usedKeys.includes(k));
+ if(!key){alert('Não há mais keys disponíveis para esta duração.');return}
+ usedKeys.push(key);
+ historyItems.unshift({key,date:new Date().toISOString(),type});
+ document.getElementById('generated').textContent=key;
+ document.getElementById('output').style.display='block';
+ renderHistory();updateStats();
+}
+function copyKey(){const key=document.getElementById('generated').textContent;if(navigator.clipboard){navigator.clipboard.writeText(key).then(()=>alert('Key copiada!')).catch(()=>fallbackCopy(key))}else fallbackCopy(key)}
+function fallbackCopy(t){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();alert('Key copiada!')}
+function renderHistory(){const el=document.getElementById('historyList');el.innerHTML='';if(!historyItems.length){el.innerHTML='<div class="sub">Nenhuma key gerada ainda.</div>';return}historyItems.forEach(x=>{const row=document.createElement('div');row.className='item';const c=document.createElement('code');c.textContent=x.key;const s=document.createElement('span');s.textContent=new Date(x.date).toLocaleString('pt-BR');row.append(c,s);el.append(row)})}
+function toggleMenu(){const d=document.getElementById('dropdown');d.style.display=d.style.display==='block'?'none':'block'}
+function showStats(){document.getElementById('stats').scrollIntoView({behavior:'smooth'});toggleMenu()}
+function showHistory(){document.getElementById('history').scrollIntoView({behavior:'smooth'});toggleMenu()}
+function logout(){document.getElementById('login').style.display='grid';document.getElementById('password').value='';toggleMenu()}
+updateStats();
+</script>
+</body></html>
